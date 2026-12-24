@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard theo dõi nhiệm vụ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="seal">THEO DÕI<br>NHIỆM VỤ</div>
+  <div class="brand"><h1>THEO DÕI NHIỆM VỤ</h1><p>Hệ thống tổng hợp nhiệm vụ từ nhiều nguồn</p></div>
+  <div class="head-right"><div id="today"></div><small id="syncState">Đang kết nối dữ liệu...</small></div>
+</header>
+<nav class="tabs">
+  <button class="tab active" data-tab="overview">Tổng quan</button>
+  <button class="tab" data-tab="tasks">Danh sách nhiệm vụ <span id="navCount">0</span></button>
+  <button class="tab" data-tab="sources">Thống kê nguồn</button>
+  <button class="tab" data-tab="about">Thông tin</button>
+</nav>
+<main>
+<section id="overview" class="panel active">
+ <div class="section-head"><div><h2>Tình hình thực hiện nhiệm vụ</h2><p id="updatedAt">Đang tải dữ liệu...</p></div><button class="outline" id="refresh">↻ Làm mới</button></div>
+ <div class="metrics">
+  <article class="metric focus"><span>CẦN ĐÔN ĐỐC</span><b id="mAction">—</b><small>Quá hạn hoặc đến hạn trong 7 ngày</small></article>
+  <article class="metric"><span>TỔNG NHIỆM VỤ</span><b id="mTotal">—</b><small>Tổng số nhiệm vụ đã cập nhật</small></article>
+  <article class="metric red"><span>QUÁ HẠN</span><b id="mOverdue">—</b><small>Chưa hoàn thành và quá hạn</small></article>
+  <article class="metric amber"><span>ĐẾN HẠN 7 NGÀY</span><b id="mSoon">—</b><small>Chưa hoàn thành</small></article>
+  <article class="metric green"><span>ĐÃ HOÀN THÀNH</span><b id="mDone">—</b><small id="mRate">—</small></article>
+ </div>
+ <div class="two-col">
+  <article class="card"><div class="card-head"><h3>Toàn bộ nhiệm vụ</h3><span id="totalSummary">—</span></div>
+   <div class="stackbar"><i id="segOver"></i><i id="segSoon"></i><i id="segActive"></i><i id="segDone"></i></div>
+   <div class="legend">
+    <div><i class="dot red"></i>Quá hạn <b id="cOver">0</b></div><div><i class="dot amber"></i>Đến hạn trong 7 ngày <b id="cSoon">0</b></div>
+    <div><i class="dot blue"></i>Trong hạn <b id="cActive">0</b></div><div><i class="dot green"></i>Đã hoàn thành <b id="cDone">0</b></div>
+   </div>
+  </article>
+  <article class="card"><div class="card-head"><h3>Nhiệm vụ theo nguồn</h3></div><div id="sourceChart" class="source-chart"><p class="muted">Đang tải...</p></div></article>
+ </div>
+ <article class="card"><div class="card-head"><h3>Nhiệm vụ cần chú ý</h3><button class="link-btn" data-goto="tasks">Xem tất cả →</button></div><div id="attention" class="attention"><p class="muted">Đang tải dữ liệu...</p></div></article>
+ <p class="public-note">Dữ liệu hiển thị trên trang này là dữ liệu được đơn vị quản trị cho phép công khai. Thông tin có thể được người truy cập sao chép.</p>
+</section>
+<section id="tasks" class="panel">
+ <div class="section-head"><div><h2>Danh sách nhiệm vụ</h2><p id="listSummary">—</p></div><button class="outline" id="refresh2">↻ Làm mới</button></div>
+ <div class="filters">
+  <input id="q" placeholder="Tìm mã, nội dung, đơn vị..." type="search">
+  <select id="sourceFilter"><option value="">Tất cả nguồn</option><option>Tỉnh ủy</option><option>UBND tỉnh</option><option>QuangTriWirk</option></select>
+  <select id="statusFilter"><option value="">Tất cả tình trạng</option><option>Quá hạn</option><option>Đến hạn trong 7 ngày</option><option>Trong hạn</option><option>Đã hoàn thành</option><option>Chưa có hạn</option></select>
+ </div>
+ <div class="table-wrap"><table><thead><tr><th>STT</th><th>Mã nhiệm vụ</th><th>Nguồn</th><th>Nội dung nhiệm vụ</th><th>Đơn vị chủ trì</th><th>Hạn hoàn thành</th><th>Trạng thái</th><th>Tình trạng hạn</th></tr></thead><tbody id="rows"><tr><td colspan="8" class="empty">Đang tải...</td></tr></tbody></table></div>
+</section>
+<section id="sources" class="panel">
+ <div class="section-head"><div><h2>Thống kê theo nguồn giao nhiệm vụ</h2><p>Phân loại theo phần mềm xuất dữ liệu ban đầu</p></div></div>
+ <div id="sourceDetails" class="source-cards"></div>
+</section>
+<section id="about" class="panel">
+ <div class="section-head"><div><h2>Thông tin Dashboard</h2><p>Trang hiển thị dữ liệu tổng hợp được cập nhật bởi người quản trị</p></div></div>
+ <article class="card about"><h3>Phạm vi dữ liệu</h3><p>Dashboard tổng hợp nhiệm vụ từ ba nguồn: Phần mềm theo dõi nhiệm vụ Tỉnh ủy, Phần mềm giao nhiệm vụ UBND tỉnh và QuangTriWirk.</p><h3>Thời điểm cập nhật</h3><p id="aboutUpdated">—</p><h3>Quy tắc tính tình trạng</h3><ul><li>Quá hạn: nhiệm vụ chưa hoàn thành và ngày hạn trước ngày hiện tại.</li><li>Đến hạn trong 7 ngày: nhiệm vụ chưa hoàn thành và ngày hạn từ hôm nay đến 7 ngày tới.</li><li>Trong hạn: nhiệm vụ chưa hoàn thành, còn trên 7 ngày.</li><li>Đã hoàn thành: trạng thái được ghi nhận là hoàn thành.</li><li>Chưa có hạn: chưa nhập ngày hoàn thành dự kiến.</li></ul></article>
+</section>
+</main>
+<footer>HỆ THỐNG THEO DÕI NHIỆM VỤ • DỮ LIỆU TỔNG HỢP</footer>
+<div id="errorBox" class="error" hidden></div>
+<script src="app.js"></script>
+</body></html>
