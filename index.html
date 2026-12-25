@@ -4,11 +4,23 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dashboard theo dõi nhiệm vụ</title>
 <link rel="stylesheet" href="style.css">
+<style>
+.unit-summary{display:grid;gap:12px}
+.unit-row{display:grid;grid-template-columns:minmax(170px,1.2fr) 2.5fr auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}
+.unit-row:last-child{border-bottom:0}
+.unit-name{font-weight:700;color:#252323;overflow-wrap:anywhere}
+.unit-track{height:10px;background:#eee;border-radius:20px;overflow:hidden;display:flex}
+.unit-track i{display:block;height:100%}
+.unit-track .u-done{background:#179b35}.unit-track .u-over{background:#d43a3a}.unit-track .u-soon{background:#f1a719}.unit-track .u-active{background:#6c8eaa}
+.unit-count{text-align:right;white-space:nowrap;font-weight:700}
+.unit-meta{grid-column:2/4;color:#77716f;font-size:12px;margin-top:-8px}
+@media(max-width:650px){.unit-row{grid-template-columns:1fr auto;gap:7px}.unit-track{grid-column:1/3;grid-row:2}.unit-meta{grid-column:1/3;margin-top:0}}
+</style>
 </head>
 <body>
 <header class="hero">
   <div class="seal">THEO DÕI<br>NHIỆM VỤ</div>
-  <div class="brand"><h1>THEO DÕI NHIỆM VỤ</h1><p>Hệ thống tổng hợp nhiệm vụ từ nhiều nguồn</p></div>
+  <div class="brand"><h1>THEO DÕI NHIỆM VỤ</h1><p>Hệ thống tổng hợp nhiệm vụ của UBND xã Cửa Việt</p></div>
   <div class="head-right"><div id="today"></div><small id="syncState">Đang kết nối dữ liệu...</small></div>
 </header>
 <nav class="tabs">
@@ -37,6 +49,10 @@
   </article>
   <article class="card"><div class="card-head"><h3>Nhiệm vụ theo nguồn</h3></div><div id="sourceChart" class="source-chart"><p class="muted">Đang tải...</p></div></article>
  </div>
+ <article class="card unit-summary-card">
+  <div class="card-head"><h3>Tổng hợp theo đơn vị được giao thực hiện</h3><span id="unitSummaryCount">—</span></div>
+  <div id="unitSummary" class="unit-summary"><p class="muted">Đang tải dữ liệu...</p></div>
+ </article>
  <article class="card"><div class="card-head"><h3>Nhiệm vụ cần chú ý</h3><button class="link-btn" data-goto="tasks">Xem tất cả →</button></div><div id="attention" class="attention"><p class="muted">Đang tải dữ liệu...</p></div></article>
  <p class="public-note">Dữ liệu hiển thị trên trang này là dữ liệu được đơn vị quản trị cho phép công khai. Thông tin có thể được người truy cập sao chép.</p>
 </section>
@@ -44,10 +60,34 @@
  <div class="section-head"><div><h2>Danh sách nhiệm vụ</h2><p id="listSummary">—</p></div><button class="outline" id="refresh2">↻ Làm mới</button></div>
  <div class="filters">
   <input id="q" placeholder="Tìm mã, nội dung, đơn vị..." type="search">
-  <select id="sourceFilter"><option value="">Tất cả nguồn</option><option>Tỉnh ủy</option><option>UBND tỉnh</option><option>QuangTriWirk</option></select>
+  <select id="sourceFilter"><option value="">Tất cả nguồn</option><option>Tỉnh ủy</option><option>UBND tỉnh</option><option>QuangTriWork</option<Lãnh đạo UBND xã giao</option>></select>
   <select id="statusFilter"><option value="">Tất cả tình trạng</option><option>Quá hạn</option><option>Đến hạn trong 7 ngày</option><option>Trong hạn</option><option>Đã hoàn thành</option><option>Chưa có hạn</option></select>
  </div>
- <div class="table-wrap"><table><thead><tr><th>STT</th><th>Mã nhiệm vụ</th><th>Nguồn</th><th>Nội dung nhiệm vụ</th><th>Đơn vị chủ trì</th><th>Hạn hoàn thành</th><th>Trạng thái</th><th>Tình trạng hạn</th></tr></thead><tbody id="rows"><tr><td colspan="8" class="empty">Đang tải...</td></tr></tbody></table></div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>STT</th>
+        <th>Mã nhiệm vụ</th>
+        <th>Nguồn</th>
+        <th>Nội dung nhiệm vụ</th>
+        <th>Đơn vị chủ trì</th>
+        <th>Hạn hoàn thành</th>
+        <th>Trạng thái</th>
+        <th>Tình trạng hạn</th>
+        <th>Số văn bản giao</th>
+        <th>Trích yếu văn bản</th>
+        <th>Ngày văn bản giao</th>
+      </tr>
+    </thead>
+    <tbody id="rows">
+      <tr>
+        <td colspan="11" class="empty">Đang tải...</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 </section>
 <section id="sources" class="panel">
  <div class="section-head"><div><h2>Thống kê theo nguồn giao nhiệm vụ</h2><p>Phân loại theo phần mềm xuất dữ liệu ban đầu</p></div></div>
@@ -55,10 +95,10 @@
 </section>
 <section id="about" class="panel">
  <div class="section-head"><div><h2>Thông tin Dashboard</h2><p>Trang hiển thị dữ liệu tổng hợp được cập nhật bởi người quản trị</p></div></div>
- <article class="card about"><h3>Phạm vi dữ liệu</h3><p>Dashboard tổng hợp nhiệm vụ từ ba nguồn: Phần mềm theo dõi nhiệm vụ Tỉnh ủy, Phần mềm giao nhiệm vụ UBND tỉnh và QuangTriWirk.</p><h3>Thời điểm cập nhật</h3><p id="aboutUpdated">—</p><h3>Quy tắc tính tình trạng</h3><ul><li>Quá hạn: nhiệm vụ chưa hoàn thành và ngày hạn trước ngày hiện tại.</li><li>Đến hạn trong 7 ngày: nhiệm vụ chưa hoàn thành và ngày hạn từ hôm nay đến 7 ngày tới.</li><li>Trong hạn: nhiệm vụ chưa hoàn thành, còn trên 7 ngày.</li><li>Đã hoàn thành: trạng thái được ghi nhận là hoàn thành.</li><li>Chưa có hạn: chưa nhập ngày hoàn thành dự kiến.</li></ul></article>
+ <article class="card about"><h3>Phạm vi dữ liệu</h3><p>Dashboard tổng hợp nhiệm vụ từ bốn nguồn: Phần mềm theo dõi nhiệm vụ Tỉnh ủy, Phần mềm giao nhiệm vụ UBND tỉnh, QuangTriWork, Lãnh đạo UBND xã giao.</p><h3>Thời điểm cập nhật</h3><p id="aboutUpdated">—</p><h3>Quy tắc tính tình trạng</h3><ul><li>Quá hạn: nhiệm vụ chưa hoàn thành và ngày hạn trước ngày hiện tại.</li><li>Đến hạn trong 7 ngày: nhiệm vụ chưa hoàn thành và ngày hạn từ hôm nay đến 7 ngày tới.</li><li>Trong hạn: nhiệm vụ chưa hoàn thành, còn trên 7 ngày.</li><li>Đã hoàn thành: trạng thái được ghi nhận là hoàn thành.</li><li>Chưa có hạn: chưa nhập ngày hoàn thành dự kiến.</li></ul></article>
 </section>
 </main>
-<footer>HỆ THỐNG THEO DÕI NHIỆM VỤ • DỮ LIỆU TỔNG HỢP</footer>
+<footer>HỆ THỐNG TỔNG HỢP NHIỆM VỤ UBND XÃ CỬA VIỆT</footer>
 <div id="errorBox" class="error" hidden></div>
 <script src="app.js"></script>
 </body></html>
