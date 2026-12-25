@@ -2,7 +2,7 @@
  * DÁN URL WEB APP APPS SCRIPT VÀO BIẾN API_URL BÊN DƯỚI.
  * Ví dụ: https://script.google.com/macros/s/.../exec
  */
-const API_URL = "https://script.google.com/macros/s/AKfycbz5g03dWLIJwhExvvr9v5Zm__AQIIFF0wQg9pZgipljKbZP9rGGfduDO-3olj9WRf2G/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbxXKBvm4uERSjL2RdWjiqal-URQLVocPKse9pSRIhfxgDp40sodYdef2tBCjLusY1GkdA/exec";
 let tasks = [];
 const $ = id => document.getElementById(id);
 const todayISO = () => { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
