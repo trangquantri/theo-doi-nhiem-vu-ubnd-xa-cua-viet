@@ -17,7 +17,6 @@ button{font:inherit;cursor:pointer}.outline{border:1px solid #d6cdcb;background:
 footer{text-align:center;padding:24px;color:#89817f;font-size:11px}.error{position:fixed;bottom:15px;left:15px;right:15px;background:#fff0ef;border:1px solid #d99;color:#8d171d;padding:13px;border-radius:8px;box-shadow:0 4px 18px #0002}
 @media(max-width:900px){.metrics{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}.source-cards{grid-template-columns:1fr}.head-right{display:none}}
 @media(max-width:560px){.hero{padding:14px;gap:12px}.seal{min-width:75px;font-size:10px}.brand h1{font-size:22px}.brand p{font-size:11px}.tabs{padding:0 8px}.tab{padding:13px 11px;font-size:13px}main{padding:0 10px;margin:17px auto}.section-head{align-items:flex-start;flex-direction:column}.metrics{gap:8px}.metric{padding:12px;min-height:108px}.metric b{font-size:30px}.filters{grid-template-columns:1fr}.att-row{grid-template-columns:100px 1fr}.att-row>small:last-child{grid-column:2}}
-
 /* KHẮC PHỤC LỖI HIỂN THỊ DẤU TIẾNG VIỆT */
 html, body {
     font-family: Arial, "Segoe UI", sans-serif;
